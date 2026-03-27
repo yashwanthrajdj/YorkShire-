@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Bag - Yorkshire Bakehouse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#abd0ad",
+              "primary-fixed-dim": "#dec1af",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#ffddbb",
+              "inverse-on-surface": "#f4f0e9",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#c6ecc8",
+              "on-primary-fixed-variant": "#574335",
+              "outline-variant": "#d2c4bc",
+              "surface-container-high": "#ebe8e1",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-dim": "#dddad3",
+              "surface-bright": "#fdf9f2",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#3d2b1f",
+              "on-secondary-container": "#724400",
+              "on-secondary-fixed-variant": "#673d00",
+              "outline": "#81756e",
+              "on-tertiary-fixed-variant": "#2d4e33",
+              "on-primary-container": "#ac9181",
+              "on-tertiary-fixed": "#01210b",
+              "surface-container": "#f1ede6",
+              "tertiary": "#001f0a",
+              "surface-tint": "#705a4c",
+              "surface-container-highest": "#e6e2db",
+              "secondary": "#885200",
+              "inverse-surface": "#31302c",
+              "primary": "#26170c",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fbddca",
+              "secondary-container": "#feb154",
+              "on-surface": "#1c1c18",
+              "on-primary-fixed": "#28180d",
+              "surface": "#fdf9f2",
+              "tertiary-container": "#15351d",
+              "on-tertiary-container": "#7b9f7f",
+              "inverse-primary": "#dec1af",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#2b1700",
+              "surface-container-low": "#f7f3ec",
+              "surface-variant": "#e6e2db",
+              "background": "#fdf9f2",
+              "on-surface-variant": "#4f453f",
+              "secondary-fixed-dim": "#ffb867",
+              "on-background": "#1c1c18"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Manrope', sans-serif;
+        background-color: #fdf9f2;
+      }
+      .font-noto-serif { font-family: 'Noto Serif', serif; }
+      .gradient-caramel-deep {
+        background: linear-gradient(135deg, #3d2b1f 0%, #885200 100%);
+      }
+      .tonal-transition-bg {
+        background: linear-gradient(to bottom, #fdf9f2 0%, #f7f3ec 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#fdf9f2] dark:bg-stone-900 opacity-80 backdrop-blur-md">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="close-up portrait of a friendly man in a warm sunlit room with soft professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDry2f-WhalimGk920AdUoLcrJN_8-TkJjZUwbuu_3jxp_P2AArlKwZ741lHKXdKS3VRkD0x2dynVh5sOebwbaG3Qi6J63ZZYNwYwHEc_IvkFcQ8lf3a_LpM4RLv9B_QB5y6skCWYihLEF_ijR5JxbUirXekKpEl6M9tZHKe7lOvSsaSAmNTeZgcTAkwKxex01keMA6RYeztM8kU26NxP7P4oyYabhTNukQ4cwXHYsum_lv3-rvM_f5ktW0mp9ksmtO_V2Fw_MkiMA"/>
+</div>
+<h1 class="font-noto-serif italic text-2xl text-[#3d2b1f] dark:text-[#f7f3ec]">Yorkshire Bakehouse</h1>
+</div>
+<button class="text-[#3d2b1f] dark:text-[#f1ede6] hover:opacity-70 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-xl mx-auto">
+<!-- Title & Count -->
+<div class="mb-10">
+<h2 class="font-headline text-4xl font-bold tracking-tight text-primary">My Bag</h2>
+<p class="font-label text-sm uppercase tracking-widest text-on-surface-variant mt-2">3 artisan items selected</p>
+</div>
+<!-- Cart Items List -->
+<div class="space-y-8">
+<!-- Item 1: Sourdough -->
+<div class="flex items-start gap-4">
+<div class="w-24 h-24 bg-surface-container-low rounded-lg flex-shrink-0 flex items-center justify-center text-4xl">
+                    🥐
+                </div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline text-lg font-bold text-primary leading-tight">Heritage Sourdough</h3>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-wider mt-1">800g Loaf</p>
+</div>
+<p class="font-headline text-lg text-primary">£6.50</p>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<div class="flex items-center bg-surface-container rounded-full px-3 py-1 gap-4">
+<button class="text-secondary hover:opacity-70"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="font-body font-bold text-sm">1</span>
+<button class="text-secondary hover:opacity-70"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">delete</span>
+<span class="font-label text-[10px] uppercase tracking-widest">Remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Cake -->
+<div class="flex items-start gap-4">
+<div class="w-24 h-24 bg-surface-container-low rounded-lg flex-shrink-0 flex items-center justify-center text-4xl">
+                    🎂
+                </div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline text-lg font-bold text-primary leading-tight">Victoria Sponge</h3>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-wider mt-1">Whole Round</p>
+</div>
+<p class="font-headline text-lg text-primary">£24.00</p>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<div class="flex items-center bg-surface-container rounded-full px-3 py-1 gap-4">
+<button class="text-secondary hover:opacity-70"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="font-body font-bold text-sm">1</span>
+<button class="text-secondary hover:opacity-70"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">delete</span>
+<span class="font-label text-[10px] uppercase tracking-widest">Remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Cookies -->
+<div class="flex items-start gap-4">
+<div class="w-24 h-24 bg-surface-container-low rounded-lg flex-shrink-0 flex items-center justify-center text-4xl">
+                    🍪
+                </div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline text-lg font-bold text-primary leading-tight">Malt Chocolate Cookies</h3>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-wider mt-1">Pack of 6</p>
+</div>
+<p class="font-headline text-lg text-primary">£9.00</p>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<div class="flex items-center bg-surface-container rounded-full px-3 py-1 gap-4">
+<button class="text-secondary hover:opacity-70"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="font-body font-bold text-sm">1</span>
+<button class="text-secondary hover:opacity-70"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">delete</span>
+<span class="font-label text-[10px] uppercase tracking-widest">Remove</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="mt-16 pb-8 border-b border-outline-variant/20">
+<div class="flex items-center gap-2">
+<div class="flex-grow">
+<input class="w-full bg-transparent border-none border-b border-outline-variant focus:ring-0 focus:border-secondary font-label text-sm tracking-widest uppercase py-3 placeholder:text-on-surface-variant/40" placeholder="PROMO CODE" type="text"/>
+</div>
+<button class="font-label text-xs font-bold uppercase tracking-widest text-secondary px-6 py-3 hover:opacity-70 transition-opacity">Apply</button>
+</div>
+</div>
+<!-- Order Summary -->
+<section class="mt-12 bg-surface-container-low p-8 rounded-xl">
+<h4 class="font-headline text-xl font-bold text-primary mb-6">Summary</h4>
+<div class="space-y-4 font-body">
+<div class="flex justify-between text-on-surface-variant">
+<span class="text-sm">Subtotal</span>
+<span class="font-bold">£39.50</span>
+</div>
+<div class="flex justify-between text-tertiary-container font-medium">
+<span class="text-sm">Promo discount (NBH15)</span>
+<span class="font-bold">-£5.92</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span class="text-sm">Delivery</span>
+<span class="font-bold">£3.50</span>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex justify-between items-end">
+<span class="font-headline text-xl font-bold text-primary">Total</span>
+<span class="font-headline text-2xl font-bold text-secondary">£37.08</span>
+</div>
+</div>
+<button class="w-full mt-10 gradient-caramel-deep text-on-primary py-5 rounded-sm font-label text-xs font-bold uppercase tracking-[0.2em] shadow-xl hover:opacity-90 active:scale-[0.98] transition-all">
+                Proceed to Checkout
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-[#fdf9f2] dark:bg-stone-900 opacity-90 backdrop-blur-xl border-t border-[#3d2b1f]/10 dark:border-[#f1ede6]/10 shadow-[0px_-10px_30px_rgba(61,43,31,0.04)] rounded-t-xl">
+<div class="flex justify-around items-center h-20 pb-safe px-4 w-full max-w-xl mx-auto">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Home</span>
+</a>
+<!-- Menu -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Menu</span>
+</a>
+<!-- Cart (Active) -->
+<a class="flex flex-col items-center justify-center text-[#885200] dark:text-[#d4a373] scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Cart</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Orders</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

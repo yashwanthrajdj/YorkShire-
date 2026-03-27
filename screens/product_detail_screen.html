@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#abd0ad",
+              "primary-fixed-dim": "#dec1af",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#ffddbb",
+              "inverse-on-surface": "#f4f0e9",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#c6ecc8",
+              "on-primary-fixed-variant": "#574335",
+              "outline-variant": "#d2c4bc",
+              "surface-container-high": "#ebe8e1",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-dim": "#dddad3",
+              "surface-bright": "#fdf9f2",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#3d2b1f",
+              "on-secondary-container": "#724400",
+              "on-secondary-fixed-variant": "#673d00",
+              "outline": "#81756e",
+              "on-tertiary-fixed-variant": "#2d4e33",
+              "on-primary-container": "#ac9181",
+              "on-tertiary-fixed": "#01210b",
+              "surface-container": "#f1ede6",
+              "tertiary": "#001f0a",
+              "surface-tint": "#705a4c",
+              "surface-container-highest": "#e6e2db",
+              "secondary": "#885200",
+              "inverse-surface": "#31302c",
+              "primary": "#26170c",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fbddca",
+              "secondary-container": "#feb154",
+              "on-surface": "#1c1c18",
+              "on-primary-fixed": "#28180d",
+              "surface": "#fdf9f2",
+              "tertiary-container": "#15351d",
+              "on-tertiary-container": "#7b9f7f",
+              "inverse-primary": "#dec1af",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#2b1700",
+              "surface-container-low": "#f7f3ec",
+              "surface-variant": "#e6e2db",
+              "background": "#fdf9f2",
+              "on-surface-variant": "#4f453f",
+              "secondary-fixed-dim": "#ffb867",
+              "on-background": "#1c1c18"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-transition-bg {
+            background: linear-gradient(180deg, rgba(253, 249, 242, 0.8) 0%, rgba(253, 249, 242, 0) 100%);
+        }
+        .caramel-crust-gradient {
+            background: linear-gradient(135deg, #3d2b1f 0%, #885200 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top AppBar (Mobile context, suppressed for focused detail view but kept for identity as per brand anchor logic) -->
+<header class="fixed top-0 w-full z-50 bg-[#fdf9f2] dark:bg-stone-900 opacity-80 backdrop-blur-md text-[#3d2b1f] dark:text-[#f1ede6]">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-xl mx-auto">
+<button class="hover:opacity-70 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-noto-serif italic text-2xl text-[#3d2b1f] dark:text-[#f7f3ec] leading-none">Yorkshire Bakehouse</h1>
+<button class="hover:opacity-70 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-32 max-w-xl mx-auto min-h-screen">
+<!-- Hero Section -->
+<section class="relative h-[400px] overflow-hidden">
+<div class="absolute inset-0 caramel-crust-gradient opacity-10"></div>
+<img class="w-full h-full object-cover" data-alt="Close-up of a golden Nanz Butter Cake with a rich velvety texture on a rustic wooden board under warm morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-XIR9Z6acPiAE0TDblw-JU7cuQ4rRs6Qyql8fx92eZ7gMXZeOOLEmwwfbd0BXqkYqkIGKTDSkfE9VqEJe5uWQsR0d3Lh7A44T7pKIKvd_fQIlSLTKnB5XlDH8DdNd6_zZWfssAGxD_F22159MlGSKJdPlz50CNHMBduCnIUtJQMR8XsoxZjj_N1bkzT_pEVNZdqCgsw5XnLE4MsCDDIC4JEcGSi6Wso6XOMJYBdmE0WSfYEm0CJrWFwMud4nAU20eXkZh1ahsTKI"/>
+<div class="absolute bottom-6 left-6">
+<span class="bg-tertiary-container text-on-tertiary-container px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase flex items-center gap-2">
+<span>🎂</span> Cake
+                </span>
+</div>
+</section>
+<!-- Product Content -->
+<div class="px-6 -mt-8 relative z-10 bg-background rounded-t-[2rem] pt-10">
+<div class="flex justify-between items-start mb-4">
+<h2 class="text-4xl font-headline font-bold text-primary tracking-tight max-w-[70%]">
+                    Nanz Butter Cake
+                </h2>
+<div class="flex flex-col items-end">
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold ml-1">4.8</span>
+</div>
+<span class="text-on-surface-variant text-xs font-medium uppercase tracking-tighter">128 reviews</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-medium text-sm mb-8 flex flex-wrap gap-x-4 gap-y-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">egg_alt</span> Eggless</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">verified</span> No Preservatives</span>
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-base">local_shipping</span> Delivery in 2 hrs</span>
+</p>
+<!-- Description -->
+<div class="mb-10">
+<h3 class="font-label text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">The Baker's Story</h3>
+<p class="text-on-surface leading-relaxed font-body">
+                    A timeless classic from our Yorkshire ovens. This Nanz Butter Cake is whipped to perfection using churned butter and organic flour, resulting in a dense yet meltingly soft crumb. Completely eggless and free from any synthetic enhancers, it’s the purest form of tea-time indulgence.
+                </p>
+</div>
+<!-- Size Selector -->
+<div class="mb-12">
+<h3 class="font-label text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Select Size</h3>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center justify-center p-4 border border-outline-variant rounded-xl bg-surface-container-lowest hover:border-secondary transition-colors">
+<span class="text-sm font-bold text-primary">250g</span>
+<span class="text-xs text-secondary mt-1">₹320</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 border-2 border-secondary rounded-xl bg-surface-container-low shadow-sm scale-105">
+<span class="text-sm font-bold text-primary">500g</span>
+<span class="text-xs text-secondary mt-1">₹550</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 border border-outline-variant rounded-xl bg-surface-container-lowest hover:border-secondary transition-colors">
+<span class="text-sm font-bold text-primary">1kg</span>
+<span class="text-xs text-secondary mt-1">₹980</span>
+</button>
+</div>
+</div>
+<!-- Quantity & Total -->
+<div class="flex items-center justify-between bg-surface-container rounded-2xl p-6 mb-12">
+<div class="flex items-center bg-surface-container-lowest rounded-full p-1 shadow-sm border border-outline-variant/20">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined text-xl">remove</span>
+</button>
+<span class="w-12 text-center font-bold text-lg">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div>
+<div class="text-right">
+<span class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Total Price</span>
+<span class="text-2xl font-bold text-primary">₹550.00</span>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full caramel-crust-gradient text-on-primary py-5 rounded-xl font-bold text-sm uppercase tracking-[0.25em] shadow-xl hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+                Add to Cart
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Shell (As per JSON configuration) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-[#fdf9f2] dark:bg-stone-900 opacity-90 backdrop-blur-xl border-t border-[#3d2b1f]/10 dark:border-[#f1ede6]/10 shadow-[0px_-10px_30px_rgba(61,43,31,0.04)]">
+<div class="flex justify-around items-center h-20 pb-safe px-4 w-full max-w-xl mx-auto">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors active:tap-highlight-none active:scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Home</span>
+</a>
+<!-- Menu -->
+<a class="flex flex-col items-center justify-center text-[#885200] dark:text-[#d4a373] scale-110 transition-transform active:tap-highlight-none active:scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Menu</span>
+</a>
+<!-- Cart -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors active:tap-highlight-none active:scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Cart</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors active:tap-highlight-none active:scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Orders</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors active:tap-highlight-none active:scale-90 active:duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

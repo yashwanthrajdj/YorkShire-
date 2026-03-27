@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - Yorkshire Bakehouse</title>
+<!-- Google Fonts: Noto Serif for Editorial Headlines, Manrope for Modern UI -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#abd0ad",
+              "primary-fixed-dim": "#dec1af",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#ffddbb",
+              "inverse-on-surface": "#f4f0e9",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#c6ecc8",
+              "on-primary-fixed-variant": "#574335",
+              "outline-variant": "#d2c4bc",
+              "surface-container-high": "#ebe8e1",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-dim": "#dddad3",
+              "surface-bright": "#fdf9f2",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#3d2b1f",
+              "on-secondary-container": "#724400",
+              "on-secondary-fixed-variant": "#673d00",
+              "outline": "#81756e",
+              "on-tertiary-fixed-variant": "#2d4e33",
+              "on-primary-container": "#ac9181",
+              "on-tertiary-fixed": "#01210b",
+              "surface-container": "#f1ede6",
+              "tertiary": "#001f0a",
+              "surface-tint": "#705a4c",
+              "surface-container-highest": "#e6e2db",
+              "secondary": "#885200",
+              "inverse-surface": "#31302c",
+              "primary": "#26170c",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fbddca",
+              "secondary-container": "#feb154",
+              "on-surface": "#1c1c18",
+              "on-primary-fixed": "#28180d",
+              "surface": "#fdf9f2",
+              "tertiary-container": "#15351d",
+              "on-tertiary-container": "#7b9f7f",
+              "inverse-primary": "#dec1af",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#2b1700",
+              "surface-container-low": "#f7f3ec",
+              "surface-variant": "#e6e2db",
+              "background": "#fdf9f2",
+              "on-surface-variant": "#4f453f",
+              "secondary-fixed-dim": "#ffb867",
+              "on-background": "#1c1c18"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+      .font-noto-serif { font-family: 'Noto Serif', serif; }
+      .display-sm { font-size: 1.5rem; line-height: 2rem; }
+      .tonal-transition-bg { transition: background-color 0.3s ease; }
+      .no-shadows { box-shadow: none; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+      body { background-color: #fdf9f2; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface antialiased selection:bg-secondary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fdf9f2] dark:bg-stone-900 opacity-80 backdrop-blur-md text-[#3d2b1f] dark:text-[#f1ede6]">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-xl mx-auto">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img alt="Chef Neha Sinha Profile Photo" class="w-full h-full object-cover" data-alt="Close-up portrait of a smiling woman in a professional white chef jacket against a soft neutral kitchen background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-GDk2pSilY15qsgxfhLL_mqTZCzx7AL8SInFQ-i3ODQMA7kZPuXA75aGlPRYwrCTztbbkRTkoOAIkqB2j6UlXyV9g2xxAcM-kq3u2EugfzF00FNsxlBDfDsEkE7kL_ylMfTgC5rZoFMVTEqy4Mrj49PKGUYkdm8U8KI_oBEQmr6525Sb2qVz4y03zWvPLJhr2jcqp1MD36SYt9P-SzbkJT6RSlZI2Cj9buxj-B1AVfeKTrnVeh5UsjARtS16zIvD8-KPcAuXA5yI"/>
+</div>
+<h1 class="font-noto-serif italic text-2xl text-[#3d2b1f] dark:text-[#f7f3ec]">Yorkshire Bakehouse</h1>
+<button class="material-symbols-outlined text-2xl hover:opacity-70 transition-opacity active:scale-95 duration-150" data-icon="shopping_bag">shopping_bag</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-xl mx-auto">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center mb-10">
+<div class="relative mb-4">
+<div class="w-28 h-28 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container text-3xl font-headline font-bold border-4 border-surface-container-low shadow-sm overflow-hidden">
+<img alt="Chef Neha Sinha" class="w-full h-full object-cover" data-alt="Professional profile portrait of a woman in a culinary environment, high-end photography, warm soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPyb5WdLcGX40U1LSWSAe-nhxOqix46peuc8Nr_PB5dErA-udkqLWApefoN1SZW4l9cPUNyBJDbhUs4MCkZb1vxoFVvj9BbsFBWORLGdqqBtV8mOsqeMwG2uT392cXRxJYl8n7aY5-o5HyvReFk3LJc3oZFoYDcKJN3o8TepLFfInzWbmEpnYiMUeUI0sYhtyuKuK441FxXv1KqqqeMjtZQmh24r8tIbyLm-KkSL-RSHyBvf1HfLF4Y_-JRSRBLFk4-rAHxrDlVHo"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary w-8 h-8 rounded-full flex items-center justify-center text-on-secondary shadow-md border-2 border-surface">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">edit</span>
+</div>
+</div>
+<h2 class="font-headline text-3xl font-bold tracking-tight text-primary">Chef Neha Sinha</h2>
+<p class="text-on-surface-variant font-medium text-sm tracking-wide">neha.sinha@atelierbakery.com</p>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-3 gap-4 mb-12">
+<div class="bg-surface-container-low p-5 flex flex-col items-center justify-center text-center">
+<span class="text-secondary font-headline text-2xl font-bold">42</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mt-1">Orders</span>
+</div>
+<div class="bg-primary-container p-5 flex flex-col items-center justify-center text-center">
+<span class="text-on-primary-container font-headline text-2xl font-bold">£840</span>
+<span class="text-[10px] uppercase tracking-widest text-on-primary-fixed-variant font-bold mt-1">Spent</span>
+</div>
+<div class="bg-surface-container-low p-5 flex flex-col items-center justify-center text-center">
+<span class="text-secondary font-headline text-2xl font-bold">12</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mt-1">Saved</span>
+</div>
+</section>
+<!-- Menu List Section -->
+<nav class="space-y-1">
+<h3 class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-bold mb-6 px-2">Account Settings</h3>
+<a class="group flex items-center justify-between py-5 px-2 hover:bg-surface-container-low transition-colors duration-200" href="#">
+<div class="flex items-center gap-5">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="person">person</span>
+<span class="text-on-surface font-medium">Edit Profile</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between py-5 px-2 hover:bg-surface-container-low transition-colors duration-200" href="#">
+<div class="flex items-center gap-5">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="location_on">location_on</span>
+<span class="text-on-surface font-medium">Delivery Addresses</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between py-5 px-2 hover:bg-surface-container-low transition-colors duration-200" href="#">
+<div class="flex items-center gap-5">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="credit_card">credit_card</span>
+<span class="text-on-surface font-medium">Payment Methods</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between py-5 px-2 hover:bg-surface-container-low transition-colors duration-200" href="#">
+<div class="flex items-center gap-5">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="redeem">redeem</span>
+<span class="text-on-surface font-medium">Gift Cards &amp; Promo Codes</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</a>
+<h3 class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-bold mt-10 mb-6 px-2">Preferences</h3>
+<a class="group flex items-center justify-between py-5 px-2 hover:bg-surface-container-low transition-colors duration-200" href="#">
+<div class="flex items-center gap-5">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="notifications">notifications</span>
+<span class="text-on-surface font-medium">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between py-5 px-2 hover:bg-surface-container-low transition-colors duration-200" href="#">
+<div class="flex items-center gap-5">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="local_library">local_library</span>
+<span class="text-on-surface font-medium">Baking Courses</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-tertiary-container text-[10px] text-on-tertiary-container px-2 py-0.5 font-bold uppercase tracking-wider rounded-full">New</span>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</div>
+</a>
+<a class="group flex items-center py-5 px-2 mt-8 text-error hover:opacity-70 transition-opacity" href="#">
+<div class="flex items-center gap-5">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-bold uppercase tracking-widest text-[11px]">Sign Out</span>
+</div>
+</a>
+</nav>
+<!-- Signature Editorial Card -->
+<div class="mt-16 bg-surface-container relative p-8 overflow-hidden group">
+<div class="relative z-10 max-w-[60%]">
+<h4 class="font-headline text-2xl font-bold leading-tight text-primary mb-2">Master the Sourdough</h4>
+<p class="text-on-surface-variant text-sm mb-4">Join Neha's exclusive weekend workshop at the bakehouse.</p>
+<button class="bg-primary-container text-on-primary px-4 py-2 text-[10px] font-bold uppercase tracking-widest active:scale-95 transition-transform">Book Spot</button>
+</div>
+<img alt="Artisan Sourdough Bread" class="absolute -right-8 -bottom-8 w-48 h-48 object-cover opacity-80 rotate-12 group-hover:rotate-0 transition-transform duration-700" data-alt="Close up of a hand scoring raw sourdough dough with a razor in a sunlit kitchen atelier, high contrast, warm rustic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMYEMV0UEZsPN2Xw8ZrVt6uaZmspp5r5qkRtaQ2b1JbMXXqFUOPz2q89Yd7sq7rSCrEnPczmjv8tSpmg4o5_IIBMafz8Z5dLBwznT0AbOiZjiG-zkJ0M8w5b7t-abV83-91W-BAq63GELLi58C4WF5wtTU-Evlc00k5hWDIgRUy6DxLBNAoPJwKrkgL9BUEWGTgdq9-FinQLF70Y9B-8rARHpaiNy4OXzC_5u4wpTjVna9teIIqAvI31T1x38YDyrJi5L2yRp-xI8"/>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-[#fdf9f2] dark:bg-stone-900 opacity-90 backdrop-blur-xl border-t border-[#3d2b1f]/10 dark:border-[#f1ede6]/10 shadow-[0px_-10px_30px_rgba(61,43,31,0.04)]">
+<div class="flex justify-around items-center h-20 pb-safe px-4 w-full max-w-xl mx-auto">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Home</span>
+</a>
+<!-- Menu -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Menu</span>
+</a>
+<!-- Cart -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Cart</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="receipt_long">receipt_long</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Orders</span>
+</a>
+<!-- Profile (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-[#885200] dark:text-[#d4a373] scale-110 transition-transform active:tap-highlight-none duration-200" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

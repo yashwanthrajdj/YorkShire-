@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yorkshire Bakehouse | Artisan Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#abd0ad",
+              "primary-fixed-dim": "#dec1af",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#ffddbb",
+              "inverse-on-surface": "#f4f0e9",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#c6ecc8",
+              "on-primary-fixed-variant": "#574335",
+              "outline-variant": "#d2c4bc",
+              "surface-container-high": "#ebe8e1",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-dim": "#dddad3",
+              "surface-bright": "#fdf9f2",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#3d2b1f",
+              "on-secondary-container": "#724400",
+              "on-secondary-fixed-variant": "#673d00",
+              "outline": "#81756e",
+              "on-tertiary-fixed-variant": "#2d4e33",
+              "on-primary-container": "#ac9181",
+              "on-tertiary-fixed": "#01210b",
+              "surface-container": "#f1ede6",
+              "tertiary": "#001f0a",
+              "surface-tint": "#705a4c",
+              "surface-container-highest": "#e6e2db",
+              "secondary": "#885200",
+              "inverse-surface": "#31302c",
+              "primary": "#26170c",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fbddca",
+              "secondary-container": "#feb154",
+              "on-surface": "#1c1c18",
+              "on-primary-fixed": "#28180d",
+              "surface": "#fdf9f2",
+              "tertiary-container": "#15351d",
+              "on-tertiary-container": "#7b9f7f",
+              "inverse-primary": "#dec1af",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#2b1700",
+              "surface-container-low": "#f7f3ec",
+              "surface-variant": "#e6e2db",
+              "background": "#fdf9f2",
+              "on-surface-variant": "#4f453f",
+              "secondary-fixed-dim": "#ffb867",
+              "on-background": "#1c1c18"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-caramel-crust {
+            background: linear-gradient(180deg, #3d2b1f 0%, #885200 100%);
+        }
+        .editorial-spacing {
+            letter-spacing: 0.05em;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background font-body text-on-background selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Splash Screen / Onboarding Container -->
+<main class="relative min-h-screen flex flex-col items-center justify-between overflow-hidden bg-caramel-crust px-8 py-16"><div %3e%3c="" %3e%3cfeturbulence="" %3e%3cfilter="" 0="" 200="" 200"="" basefrequency="0.65" class="absolute inset-0 pointer-events-none opacity-20 mix-blend-soft-light" filter="url(%23noiseFilter)" filter%3e%3crect="" height="100%25" id="noiseFilter" numoctaves="3" stitchtiles="stitch" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=" svg%3e');"="" type="fractalNoise" width="100%25" xmlns="http://www.w3.org/2000/svg"></div>
+<!-- Decorative Elements -->
+<div class="absolute -top-20 -left-20 w-64 h-64 rounded-full border border-on-primary-container/10"></div>
+<div class="absolute top-40 -right-32 w-80 h-80 rounded-full bg-secondary/10 blur-3xl"></div>
+<div class="absolute bottom-20 -left-10 w-40 h-40 rounded-full border border-on-primary-container/5"></div>
+<!-- Top Section: Logo & Brand -->
+<div class="relative z-10 flex flex-col items-center text-center mt-12">
+<!-- Monogram Badge -->
+<div class="w-24 h-24 mb-10 rounded-full border border-on-primary-container/30 flex items-center justify-center bg-surface/5 backdrop-blur-sm shadow-2xl"><svg class="w-16 h-16 text-on-primary fill-current" viewbox="0 0 100 100">
+<path d="M50 5 L95 27.5 L95 72.5 L50 95 L5 72.5 L5 27.5 Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+<path d="M20 35 Q50 20 80 35 Q50 50 20 35" fill="none" stroke="currentColor" stroke-width="1"></path>
+<text class="font-headline text-3xl font-bold italic tracking-widest" text-anchor="middle" x="50" y="62">YS</text>
+<path d="M30 70 L70 70" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1"></path>
+</svg></div>
+<!-- Brand Name -->
+<h1 class="font-headline text-5xl md:text-6xl font-bold text-on-primary mb-6 tracking-tight">
+                Yorkshire Bakehouse
+            </h1>
+<!-- Tagline & Subtitle -->
+<div class="space-y-4 max-w-sm">
+<p class="text-on-primary-container text-lg font-medium editorial-spacing opacity-90 uppercase text-[12px]">
+                    Baked with love. No preservatives, ever.
+                </p>
+<div class="flex items-center justify-center gap-2 text-on-primary-container/70 text-sm italic">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Sushant Lok-1, Gurugram</span>
+</div>
+</div>
+</div>
+<!-- Middle Section: Visual Anchor -->
+<div class="relative w-full max-w-md h-64 my-8 group">
+<div class="absolute inset-0 bg-surface-container-lowest/5 rounded-full scale-110 blur-2xl"></div>
+<img alt="Artisan sourdough" class="w-full h-full object-cover rounded-xl shadow-[0px_40px_80px_rgba(0,0,0,0.4)] transition-transform duration-700 group-hover:scale-105" data-alt="Close-up of artisan sourdough bread dusted with flour on a dark rustic wooden surface with warm atmospheric golden hour lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV4Kqv2N7oEGEG8f-ycboHsCeNVSTU9I2zKwj_wQeAKV4du-X6jgmg4fmeIhvXeXe4yY5k7V17_udCMQHHlMorlevB5Gk_OZv2p9xRProSst0j5803PNQt5DrzThCOKHyuQELYz7Gaoh-gLbc0VhNRqFLx8Hzvhn7_ECGCYHcjdPqJxeOP1YnSUg0s_DRhRvryTkHasQk_FgK41A8rCbcTADU-d4Op3uM7-GXzaTsXjBL08MB0nReRTsMl7r_fVFib1Iti23tdYxU"/>
+</div>
+<!-- Bottom Section: Actions -->
+<div class="relative z-10 w-full max-w-md space-y-4 mb-8">
+<div class="flex justify-between w-full px-2 opacity-40">
+<div class="w-12 h-[1px] bg-on-primary"></div>
+<div class="w-12 h-[1px] bg-on-primary"></div>
+</div><button class="w-full py-5 bg-surface-container-lowest text-primary font-bold editorial-spacing rounded-sm shadow-xl flex items-center justify-center gap-3 active:scale-95 transition-transform my-1">
+                ORDER NOW
+                <span class="material-symbols-outlined">arrow_right_alt</span>
+</button><div class="flex justify-between w-full px-2 opacity-40">
+<div class="w-12 h-[1px] bg-on-primary"></div>
+<div class="w-12 h-[1px] bg-on-primary"></div>
+</div>
+<button class="w-full py-5 bg-transparent border border-on-primary-container/20 text-on-primary font-bold editorial-spacing rounded-sm hover:bg-on-primary/5 active:scale-95 transition-all">
+                BROWSE MENU
+            </button>
+</div>
+<!-- Footer Pagination Dots (Simulated) -->
+<div class="flex gap-2">
+<div class="w-8 h-1 bg-on-primary rounded-full"></div>
+<div class="w-2 h-1 bg-on-primary/30 rounded-full"></div>
+<div class="w-2 h-1 bg-on-primary/30 rounded-full"></div>
+</div>
+</main>
+<!-- Navigation Shell Suppression (Transactional/Splash) -->
+<!-- As per rule: "You MUST exclude the navigation shell if the page intent is: Login, Sign-up, Onboarding" -->
+</body></html>

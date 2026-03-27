@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yorkshire Bakehouse - Our Menu</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Playfair Display & Manrope -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#abd0ad",
+              "primary-fixed-dim": "#dec1af",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#ffddbb",
+              "inverse-on-surface": "#f4f0e9",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#c6ecc8",
+              "on-primary-fixed-variant": "#574335",
+              "outline-variant": "#d2c4bc",
+              "surface-container-high": "#ebe8e1",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-dim": "#dddad3",
+              "surface-bright": "#fdf9f2",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#3d2b1f",
+              "on-secondary-container": "#724400",
+              "on-secondary-fixed-variant": "#673d00",
+              "outline": "#81756e",
+              "on-tertiary-fixed-variant": "#2d4e33",
+              "on-primary-container": "#ac9181",
+              "on-tertiary-fixed": "#01210b",
+              "surface-container": "#f1ede6",
+              "tertiary": "#001f0a",
+              "surface-tint": "#705a4c",
+              "surface-container-highest": "#e6e2db",
+              "secondary": "#885200",
+              "inverse-surface": "#31302c",
+              "primary": "#26170c",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fbddca",
+              "secondary-container": "#feb154",
+              "on-surface": "#1c1c18",
+              "on-primary-fixed": "#28180d",
+              "surface": "#fdf9f2",
+              "tertiary-container": "#15351d",
+              "on-tertiary-container": "#7b9f7f",
+              "inverse-primary": "#dec1af",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#2b1700",
+              "surface-container-low": "#f7f3ec",
+              "surface-variant": "#e6e2db",
+              "background": "#fdf9f2",
+              "on-surface-variant": "#4f453f",
+              "secondary-fixed-dim": "#ffb867",
+              "on-background": "#1c1c18"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .tap-highlight-none { -webkit-tap-highlight-color: transparent; }
+        .tonal-transition-bg { background: linear-gradient(to bottom, #fdf9f2 0%, #f7f3ec 100%); }
+        .caramel-crust { background: linear-gradient(135deg, #3d2b1f 0%, #885200 100%); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed-variant">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fdf9f2] dark:bg-stone-900 opacity-80 backdrop-blur-md">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling man with a warm expression in soft natural lighting for a profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY9HlmSNcSepoTTbqElJ2tEG-xAUtiGL1dUqRm9eBkXuLqherF8iMkfGPrDmFR6gCihKy8n4ZiNcfIFdZnk2rkMD5ZPNcJnlOnmVd7kSY5VDYZguHZuvnBJfbrhxyG9b_Sj5Plvt4YkCi2hrmtzxHLnXAijfLpudOocZ7LI_dHHHKVGE21mNSIl0IFn2Gz4LnQbQvpXO4m0XDV-NaXB1Ora8z_X5qwe4CSB128zZ1qCp2qzQByqM4e8-dRVhhVgTxUaPlrwyjuPE8"/>
+</div>
+<h1 class="font-headline italic text-2xl text-[#3d2b1f] dark:text-[#f7f3ec]">Yorkshire Bakehouse</h1>
+</div>
+<button class="text-[#3d2b1f] dark:text-[#f1ede6] hover:opacity-70 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 max-w-xl mx-auto px-6">
+<!-- Search Section -->
+<section class="mb-8">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-lg">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none border-b border-outline-variant/20 focus:ring-0 focus:border-secondary text-on-surface py-4 pl-12 pr-4 transition-all placeholder:text-on-surface-variant/50 placeholder:font-light" placeholder="Find your daily loaf..." type="text"/>
+</div>
+</section>
+<!-- Category Filters -->
+<section class="mb-10 -mx-6 overflow-x-auto no-scrollbar flex px-6 space-x-6 items-center">
+<button class="flex-shrink-0 text-secondary font-bold tracking-widest text-[10px] uppercase border-b-2 border-secondary pb-1">All</button>
+<button class="flex-shrink-0 text-on-surface-variant font-medium tracking-widest text-[10px] uppercase hover:text-secondary transition-colors">Cakes</button>
+<button class="flex-shrink-0 text-on-surface-variant font-medium tracking-widest text-[10px] uppercase hover:text-secondary transition-colors">Cookies</button>
+<button class="flex-shrink-0 text-on-surface-variant font-medium tracking-widest text-[10px] uppercase hover:text-secondary transition-colors">Pastries</button>
+<button class="flex-shrink-0 text-on-surface-variant font-medium tracking-widest text-[10px] uppercase hover:text-secondary transition-colors">Cupcakes</button>
+<button class="flex-shrink-0 text-on-surface-variant font-medium tracking-widest text-[10px] uppercase hover:text-secondary transition-colors">Breads</button>
+</section>
+<!-- Product Grid -->
+<section class="grid grid-cols-2 gap-x-6 gap-y-12">
+<!-- Product 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 bg-surface-container-low rounded-xl flex items-center justify-center overflow-hidden transition-transform duration-500 hover:scale-[1.02]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-secondary-container/10"></div>
+<span class="text-6xl z-10 drop-shadow-xl transform group-hover:scale-110 transition-transform duration-300">🥖</span>
+<div class="absolute top-3 left-3 px-2 py-1 bg-tertiary-container rounded-sm flex items-center gap-1">
+<span class="text-[9px] font-bold text-on-tertiary-container uppercase tracking-wider">✨ New</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline text-lg font-bold text-primary tracking-tight">Artisan Sourdough</h3>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-tighter opacity-60">800g · Fermented 24h</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-bold text-secondary text-sm">£4.50</span>
+<span class="material-symbols-outlined text-outline-variant text-base hover:text-secondary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 bg-surface-container-low rounded-xl flex items-center justify-center overflow-hidden transition-transform duration-500 hover:scale-[1.02]">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-fixed/20 to-surface-container/10"></div>
+<span class="text-6xl z-10 drop-shadow-xl transform group-hover:scale-110 transition-transform duration-300">🥐</span>
+<div class="absolute top-3 left-3 px-2 py-1 bg-[#93000a] rounded-sm flex items-center gap-1">
+<span class="text-[9px] font-bold text-white uppercase tracking-wider">🔥 Hot</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline text-lg font-bold text-primary tracking-tight">French Croissant</h3>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-tighter opacity-60">Butter-Laminated</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-bold text-secondary text-sm">£2.75</span>
+<span class="material-symbols-outlined text-outline-variant text-base hover:text-secondary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 bg-surface-container-low rounded-xl flex items-center justify-center overflow-hidden transition-transform duration-500 hover:scale-[1.02]">
+<div class="absolute inset-0 bg-gradient-to-bl from-on-primary-fixed-variant/5 to-surface-variant/20"></div>
+<span class="text-6xl z-10 drop-shadow-xl transform group-hover:scale-110 transition-transform duration-300">🧁</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline text-lg font-bold text-primary tracking-tight">Velvet Cupcake</h3>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-tighter opacity-60">Cream Cheese Frosting</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-bold text-secondary text-sm">£3.20</span>
+<span class="material-symbols-outlined text-outline-variant text-base hover:text-secondary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 bg-surface-container-low rounded-xl flex items-center justify-center overflow-hidden transition-transform duration-500 hover:scale-[1.02]">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-container/10 to-on-tertiary-container/5"></div>
+<span class="text-6xl z-10 drop-shadow-xl transform group-hover:scale-110 transition-transform duration-300">🍪</span>
+<div class="absolute top-3 left-3 px-2 py-1 bg-tertiary-container rounded-sm flex items-center gap-1">
+<span class="text-[9px] font-bold text-on-tertiary-container uppercase tracking-wider">✨ New</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline text-lg font-bold text-primary tracking-tight">Choco Sea Salt</h3>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-tighter opacity-60">72% Dark Chocolate</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-bold text-secondary text-sm">£1.50</span>
+<span class="material-symbols-outlined text-outline-variant text-base hover:text-secondary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product 5 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 bg-surface-container-low rounded-xl flex items-center justify-center overflow-hidden transition-transform duration-500 hover:scale-[1.02]">
+<div class="absolute inset-0 bg-gradient-to-tr from-on-secondary-container/5 to-primary-container/10"></div>
+<span class="text-6xl z-10 drop-shadow-xl transform group-hover:scale-110 transition-transform duration-300">🍩</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline text-lg font-bold text-primary tracking-tight">Brioche Donut</h3>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-tighter opacity-60">Glazed &amp; Fluffy</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-bold text-secondary text-sm">£3.00</span>
+<span class="material-symbols-outlined text-outline-variant text-base hover:text-secondary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product 6 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] mb-4 bg-surface-container-low rounded-xl flex items-center justify-center overflow-hidden transition-transform duration-500 hover:scale-[1.02]">
+<div class="absolute inset-0 bg-gradient-to-bl from-tertiary-container/10 to-surface-dim/20"></div>
+<span class="text-6xl z-10 drop-shadow-xl transform group-hover:scale-110 transition-transform duration-300">🥨</span>
+<div class="absolute top-3 left-3 px-2 py-1 bg-[#93000a] rounded-sm flex items-center gap-1">
+<span class="text-[9px] font-bold text-white uppercase tracking-wider">🔥 Hot</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline text-lg font-bold text-primary tracking-tight">Soft Pretzel</h3>
+<p class="text-xs text-on-surface-variant font-medium uppercase tracking-tighter opacity-60">Coarse Grain Salt</p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-bold text-secondary text-sm">£2.20</span>
+<span class="material-symbols-outlined text-outline-variant text-base hover:text-secondary transition-colors">add_circle</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-[#fdf9f2] dark:bg-stone-900 opacity-90 backdrop-blur-xl border-t border-[#3d2b1f]/10 dark:border-[#f1ede6]/10 shadow-[0px_-10px_30px_rgba(61,43,31,0.04)]">
+<div class="flex justify-around items-center h-20 pb-safe px-4 w-full">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors tap-highlight-none active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium">Home</span>
+</a>
+<!-- Menu (Active) -->
+<a class="flex flex-col items-center justify-center text-[#885200] dark:text-[#d4a373] scale-110 transition-transform tap-highlight-none active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium">Menu</span>
+</a>
+<!-- Cart -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors tap-highlight-none active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">shopping_cart</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium">Cart</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors tap-highlight-none active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium">Orders</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-[#3d2b1f]/60 dark:text-[#f1ede6]/60 hover:text-[#885200] transition-colors tap-highlight-none active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>
