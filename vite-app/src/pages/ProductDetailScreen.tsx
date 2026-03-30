@@ -1,259 +1,232 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useParams, useNavigate } from 'react-router-dom';
 import BottomNav from '../components/BottomNav';
+import TopNav from '../components/TopNav';
+import { formatInr } from '../lib/format';
+import useGsapScrollReveal from '../hooks/useGsapScrollReveal';
+import { useProducts } from '../context/ProductContext';
+
+type SizeOption = {
+  label: string;
+  weight: string;
+  price: number;
+  serves: string;
+  note: string;
+};
+
+const highlights = [
+  { icon: 'spa', title: 'Eggless recipe', detail: 'A soft crumb without using egg' },
+  { icon: 'verified', title: 'No preservatives', detail: 'Prepared fresh in small daily batches' },
+  { icon: 'local_shipping', title: 'Fast local delivery', detail: 'Usually arrives within 2 hours' }
+];
 
 export default function ProductDetailScreen() {
+  const { products } = useProducts();
+  const { id } = useParams();
+  const product = products.find((p) => p.id === Number(id)) || products[0];
+
+  const dynamicSizeOptions: SizeOption[] = [
+    { label: 'Small', weight: 'Half size', price: Math.round(product.price * 0.6), serves: 'Serves 1 to 2', note: 'Good for a quick home treat' },
+    { label: 'Classic', weight: 'Standard', price: product.price, serves: 'Serves 3 to 4', note: 'Most popular for family orders' },
+    { label: 'Celebration', weight: 'Double size', price: Math.round(product.price * 1.8), serves: 'Serves 6 to 8', note: 'Works well for gifting or gatherings' }
+  ];
+
   const navigate = useNavigate();
-  const [selectedSize, setSelectedSize] = useState('500g Classic');
+  const revealRef = useGsapScrollReveal<HTMLDivElement>();
+  const [selectedSize, setSelectedSize] = useState<SizeOption>(dynamicSizeOptions[1]);
   const [quantity, setQuantity] = useState(1);
   const [isFavorite, setIsFavorite] = useState(false);
 
-  const sizes = [
-    { label: '250g Petit', price: '£8.50' },
-    { label: '500g Classic', price: '£14.50' },
-    { label: '1kg Grand', price: '£26.00' }
-  ];
-
-  const currentPrice = sizes.find(s => s.label === selectedSize)?.price || '£14.50';
+  const totalPrice = selectedSize.price * quantity;
 
   return (
-    <div className="bg-[#fcf8f2] text-[#1c1917] font-body selection:bg-caramel-crust selection:text-white min-h-screen relative overflow-x-hidden">
-      
-      {/* ── HIGH-END PERSISTENT HEADER (GLASSMORPHISM) ── */}
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="fixed top-0 left-0 right-0 z-[60] px-6 py-4 md:px-12 md:py-6 pointer-events-none"
-      >
-        <div className="max-w-7xl mx-auto flex justify-between items-center w-full">
-          <motion.button 
-            whileHover={{ scale: 1.1, x: -4 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => navigate(-1)}
-            className="pointer-events-auto w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-2xl bg-white/80 backdrop-blur-3xl border border-white/40 shadow-[0_8px_32px_rgba(38,23,12,0.1)] text-primary transition-all"
-          >
-            <span className="material-symbols-outlined text-xl md:text-2xl">arrow_back_ios_new</span>
-          </motion.button>
-          
-          <div className="flex items-center gap-3">
-            <motion.button 
-              whileHover={{ scale: 1.1, rotate: 15 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setIsFavorite(!isFavorite)}
-              className={`pointer-events-auto w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-2xl border border-white/40 shadow-[0_8px_32px_rgba(38,23,12,0.1)] transition-all ${
-                isFavorite ? 'bg-red-50 text-red-500' : 'bg-white/80 backdrop-blur-3xl text-primary'
-              }`}
+    <div className="min-h-screen bg-background font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+      <TopNav title="Product" showBack />
+
+      <main ref={revealRef} className="mx-auto max-w-6xl px-4 pb-32 pt-24 md:px-8 md:pt-28">
+        <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          <section className="space-y-6">
+            <div
+              data-reveal
+              className="overflow-hidden rounded-[2rem] border border-secondary/10 bg-[#efe2d0] shadow-[0_24px_60px_rgba(61,43,31,0.08)]"
             >
-              <span className="material-symbols-outlined text-xl md:text-2xl" style={{ fontVariationSettings: isFavorite ? "'FILL' 1" : "" }}>
-                favorite
-              </span>
-            </motion.button>
-          </div>
-        </div>
-      </motion.header>
-
-      {/* ── ARTISTIC IMAGE CANVAS SECTION ── */}
-      <section className="relative w-full h-[65vh] md:h-[75vh] lg:h-[80vh] overflow-hidden bg-[#e7d9c6]">
-        {/* Background Decorative Text */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none opacity-[0.03]">
-          <h1 className="text-[20vw] font-black uppercase tracking-tighter leading-none italic">
-            Artisan
-          </h1>
-        </div>
-
-        <motion.div 
-          initial={{ scale: 1.15, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.8, ease: "circOut" }}
-          className="w-full h-full relative"
-        >
-          <img 
-            className="w-full h-full object-cover" 
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-XIR9Z6acPiAE0TDblw-JU7cuQ4rRs6Qyql8fx92eZ7gMXZeOOLEmwwfbd0BXqkYqkIGKTDSkfE9VqEJe5uWQsR0d3Lh7A44T7pKIKvd_fQIlSLTKnB5XlDH8DdNd6_zZWfssAGxD_F22159MlGSKJdPlz50CNHMBduCnIUtJQMR8XsoxZjj_N1bkzT_pEVNZdqCgsw5XnLE4MsCDDIC4JEcGSi6Wso6XOMJYBdmE0WSfYEm0CJrWFwMud4nAU20eXkZh1ahsTKI"
-            alt="Product image"
-          />
-          {/* Subtle vignette for premium focus */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#fcf8f2] via-transparent to-black/10" />
-        </motion.div>
-
-        {/* Floating Product Badge */}
-        <motion.div 
-          initial={{ x: 100, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.8, type: 'spring' }}
-          className="absolute bottom-12 right-6 md:right-12 z-10"
-        >
-          <div className="bg-white/80 backdrop-blur-2xl px-6 py-3 rounded-2xl border border-white/40 shadow-2xl flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-caramel-crust flex items-center justify-center text-white">
-              <span className="material-symbols-outlined text-lg">workspace_premium</span>
-            </div>
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-secondary/40 leading-none mb-1">Authentic</p>
-              <p className="text-xs font-black uppercase tracking-widest text-[#1c1917] leading-none">Yorkshire Recipe</p>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ── PRODUCT CORE DETAILS ── */}
-      <main className="max-w-7xl mx-auto px-6 md:px-12 -mt-24 md:-mt-32 relative z-20">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-          
-          {/* Detailed Info (Left) */}
-          <motion.div 
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
-            className="lg:col-span-7 space-y-12"
-          >
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <span className="bg-primary/5 text-primary px-4 py-1.5 rounded-full border border-primary/10 text-[10px] font-black uppercase tracking-[0.3em]">
-                  Bestseller
-                </span>
-                <div className="flex items-center gap-1.5 text-caramel-crust">
-                  {[1,2,3,4,5].map(i => (
-                    <span key={i} className="material-symbols-outlined text-base" style={{ fontVariationSettings: i <= 4 ? "'FILL' 1" : "" }}>star</span>
-                  ))}
-                  <span className="text-sm font-black ml-2 text-primary tracking-tighter">4.9 / 5.0</span>
+              <div className="relative aspect-[4/3]">
+                <img
+                  className="h-full w-full object-cover"
+                  src={product.image}
+                  alt={product.name}
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-primary/70 to-transparent p-5 text-white">
+                  <div>
+                    <p className="text-[10px] font-black uppercase tracking-[0.24em] text-white/70">{product.tag || 'Popular'}</p>
+                    <p className="mt-1 font-headline text-2xl font-black tracking-tight">{product.name}</p>
+                  </div>
+                  <button
+                    onClick={() => setIsFavorite((value) => !value)}
+                    className={`flex h-12 w-12 items-center justify-center rounded-full ${
+                      isFavorite ? 'bg-red-50 text-red-500' : 'bg-white/85 text-primary'
+                    }`}
+                    aria-label="Toggle favorite"
+                  >
+                    <span
+                      className="material-symbols-outlined"
+                      style={{ fontVariationSettings: isFavorite ? "'FILL' 1" : "'FILL' 0" }}
+                    >
+                      favorite
+                    </span>
+                  </button>
                 </div>
               </div>
-              
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-headline font-black text-primary tracking-[ -0.05em] leading-[0.85] text-pretty">
-                Nanz <br className="hidden md:block"/> Butter Cake
-              </h1>
-              
-              <p className="text-xl md:text-2xl text-secondary/70 font-medium leading-relaxed max-w-2xl font-body italic border-l-4 border-caramel-crust/20 pl-6">
-                "A dense yet meltingly soft crumb, whipped to perfection with organic churned butter and the warmth of Yorkshire history."
+            </div>
+
+            <section data-reveal className="rounded-[2rem] border border-secondary/10 bg-white p-6 shadow-sm md:p-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="rounded-full bg-primary/6 px-3 py-1 text-sm font-bold text-primary">4.8 rating</span>
+                <span className="text-sm text-on-surface-variant">128 reviews</span>
+                <span className="text-sm text-on-surface-variant">Most ordered {product.category.toLowerCase()} this week</span>
+              </div>
+
+              <h2 className="mt-4 font-headline text-4xl font-black tracking-tight text-primary md:text-5xl">
+                {product.name}
+              </h2>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-on-surface-variant">
+                {product.description}
               </p>
-            </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {[
-                { icon: 'spa', label: 'Eggless' },
-                { icon: 'eco', label: '100% Organic' },
-                { icon: 'nutrition', label: 'No Preserv.' },
-                { icon: 'local_shipping', label: 'Express' }
-              ].map((spec) => (
-                <div key={spec.label} className="bg-white p-6 rounded-3xl border border-secondary/5 shadow-sm flex flex-col items-center text-center gap-3 hover:shadow-xl transition-shadow cursor-default group">
-                  <div className="w-12 h-12 rounded-2xl bg-secondary/5 flex items-center justify-center text-secondary group-hover:bg-caramel-crust group-hover:text-white transition-all">
-                    <span className="material-symbols-outlined text-xl">{spec.icon}</span>
+              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                {highlights.map((item) => (
+                  <div key={item.title} className="rounded-[2rem] bg-surface-container-low p-4 ring-1 ring-secondary/8">
+                    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-secondary shadow-sm">
+                      <span className="material-symbols-outlined">{item.icon}</span>
+                    </div>
+                    <p className="text-xs font-black uppercase tracking-widest text-primary break-words mt-1">{item.title}</p>
+                    <p className="mt-2 text-xs md:text-sm leading-6 text-on-surface-variant">{item.detail}</p>
                   </div>
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] opacity-40 group-hover:opacity-100 transition-opacity">{spec.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <section className="space-y-6 bg-white/40 backdrop-blur-md p-8 md:p-12 rounded-[40px] border border-white/40">
-              <h3 className="text-xs font-black uppercase tracking-[0.5em] text-secondary opacity-30 flex items-center gap-4">
-                The Heritage Story <div className="h-[1px] flex-1 bg-secondary/10" />
-              </h3>
-              <div className="space-y-4">
-                <p className="text-lg md:text-xl text-primary/80 leading-relaxed font-body">
-                  Completely eggless and free from synthetic enhancers, our Nanz Butter Cake is the purest form of tea-time indulgence. Every slice is a testament to slow-baking mastery, using only three core secret ingredients passed down through four generations of Yorkshire bakers.
-                </p>
+                ))}
               </div>
             </section>
-          </motion.div>
+          </section>
 
-          {/* Action Hub (Right Sidebar) */}
-          <motion.aside 
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 1, ease: 'easeOut', delay: 0.3 }}
-            className="lg:col-span-5 lg:sticky lg:top-36 space-y-8"
+          <motion.aside
+            data-reveal
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="lg:sticky lg:top-28"
           >
-            <div className="bg-white p-8 md:p-10 rounded-[48px] shadow-[0_32px_80px_rgba(38,23,12,0.08)] border border-secondary/5 space-y-10">
-              
-              {/* Sizing Ceremony */}
-              <div className="space-y-6">
-                <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-secondary/30 text-center">Select Your Experience</h4>
-                <div className="grid grid-cols-1 gap-3">
-                  {sizes.map((size) => (
-                    <motion.button
-                      key={size.label}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => setSelectedSize(size.label)}
-                      className={`flex justify-between items-center px-8 py-5 rounded-2xl transition-all border-2 ${
-                        selectedSize === size.label 
-                        ? 'bg-primary text-white border-primary shadow-2xl scale-[1.02] z-10' 
-                        : 'bg-white text-primary border-secondary/5 hover:border-caramel-crust/30'
+            <div className="space-y-6 rounded-[2rem] border border-secondary/10 bg-white p-6 shadow-[0_24px_60px_rgba(61,43,31,0.08)] md:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-black uppercase tracking-[0.28em] text-secondary/60">Pick a size</p>
+                  <h3 className="mt-2 font-headline text-2xl font-black tracking-tight text-primary">
+                    Choose what fits today
+                  </h3>
+                </div>
+                <div className="rounded-2xl bg-[#fff7ed] px-4 py-3 text-right">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-secondary/60">Starting at</p>
+                  <p className="mt-1 text-xl font-black tracking-tight text-primary">{formatInr(dynamicSizeOptions[0].price)}</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {dynamicSizeOptions.map((option) => {
+                  const isSelected = selectedSize.label === option.label;
+                  return (
+                    <button
+                      key={option.label}
+                      onClick={() => setSelectedSize(option)}
+                      className={`w-full rounded-[2.5rem] border p-4 text-left transition ${
+                        isSelected
+                          ? 'border-primary bg-primary text-white shadow-lg'
+                          : 'border-secondary/10 bg-surface-container-low hover:border-secondary/30 hover:bg-white'
                       }`}
                     >
-                      <div className="flex flex-col items-start">
-                        <span className="text-[11px] font-black uppercase tracking-widest">{size.label}</span>
-                        <span className={`text-[9px] mt-1 font-bold ${selectedSize === size.label ? 'text-white/60' : 'text-secondary/40'}`}>Hand-baked daily</span>
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <p className="text-sm font-black uppercase tracking-[0.16em]">
+                            {option.label} - {option.weight}
+                          </p>
+                          <p className={`mt-1 text-sm ${isSelected ? 'text-white/75' : 'text-on-surface-variant'}`}>
+                            {option.serves}
+                          </p>
+                          <p className={`mt-2 text-xs font-medium ${isSelected ? 'text-white/65' : 'text-secondary/70'}`}>
+                            {option.note}
+                          </p>
+                        </div>
+                        <p className="text-xl font-black tracking-tight">{formatInr(option.price)}</p>
                       </div>
-                      <span className="text-xl font-black tracking-tighter">{size.price}</span>
-                    </motion.button>
-                  ))}
-                </div>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Quantity Orchestrator */}
-              <div className="flex flex-col items-center gap-6 pt-4 border-t border-secondary/5">
-                <div className="flex items-center gap-8">
-                  <motion.button 
-                    whileTap={{ scale: 0.8 }}
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="w-14 h-14 flex items-center justify-center rounded-2xl bg-secondary/5 text-primary hover:bg-caramel-crust hover:text-white transition-all shadow-sm"
-                  >
-                    <span className="material-symbols-outlined text-2xl">remove</span>
-                  </motion.button>
-                  <AnimatePresence mode="wait">
-                    <motion.span 
-                      key={quantity}
-                      initial={{ y: 10, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -10, opacity: 0 }}
-                      className="text-4xl font-black tracking-tighter"
+              <div className="rounded-[2rem] bg-[#fffaf3] p-5 ring-1 ring-secondary/10">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-black uppercase tracking-[0.18em] text-secondary/60">Quantity</p>
+                    <p className="mt-1 text-sm text-on-surface-variant">Increase if you need more than one box</p>
+                  </div>
+                  <div className="flex items-center gap-3 rounded-full bg-white p-1 shadow-sm ring-1 ring-secondary/10">
+                    <button
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-primary hover:bg-surface-container-low"
                     >
-                      {quantity}
-                    </motion.span>
-                  </AnimatePresence>
-                  <motion.button 
-                    whileTap={{ scale: 0.8 }}
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="w-14 h-14 flex items-center justify-center rounded-2xl bg-secondary/5 text-primary hover:bg-caramel-crust hover:text-white transition-all shadow-sm"
-                  >
-                    <span className="material-symbols-outlined text-2xl">add</span>
-                  </motion.button>
-                </div>
-                
-                <div className="text-center">
-                  <p className="text-[9px] font-black uppercase tracking-[0.5em] text-secondary opacity-30 mb-2">Final Investment</p>
-                  <p className="text-5xl font-black text-primary tracking-tighter">
-                    £{(parseFloat(currentPrice.slice(1)) * quantity).toFixed(2)}
-                  </p>
+                      <span className="material-symbols-outlined">remove</span>
+                    </button>
+                    <span className="w-8 text-center text-lg font-black text-primary">{quantity}</span>
+                    <button
+                      onClick={() => setQuantity(quantity + 1)}
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-primary hover:bg-surface-container-low"
+                    >
+                      <span className="material-symbols-outlined">add</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* Primary Dispatch Action */}
-              <motion.button 
-                whileHover={{ scale: 1.02, y: -4 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigate('/cart')}
-                className="w-full bg-caramel-crust text-white py-8 rounded-3xl font-black text-xs md:text-sm uppercase tracking-[0.5em] shadow-[0_24px_50px_rgba(136,82,0,0.3)] hover:bg-[#a66500] transition-all flex items-center justify-center gap-6 overflow-hidden relative group"
-              >
-                <div className="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
-                <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>shopping_bag</span>
-                Reserve for Dispatch
-              </motion.button>
-              
-              <p className="text-[8px] font-black uppercase tracking-[0.3em] text-secondary/40 text-center">
-                Guaranteed Dispatch within 24 Hours
-              </p>
+              <div className="space-y-4 rounded-[2.5rem] bg-primary p-5 text-white shadow-[0_32px_64px_rgba(38,23,12,0.15)]">
+                <div className="flex items-end justify-between gap-4 border-b border-white/10 pb-4">
+                  <div>
+                    <p className="text-[11px] font-black uppercase tracking-[0.18em] text-white/60">You will pay</p>
+                    <p className="mt-2 text-4xl font-black tracking-tight">{formatInr(totalPrice)}</p>
+                  </div>
+                  <div className="text-right text-sm text-white/75">
+                    <p>{selectedSize.weight}</p>
+                    <p>{selectedSize.serves}</p>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 text-sm text-white/80 sm:grid-cols-2">
+                  <div className="rounded-[2rem] bg-white/8 px-4 py-3">
+                    <p className="font-semibold text-white">Earliest slot</p>
+                    <p className="mt-1">Within 2 hours</p>
+                  </div>
+                  <div className="rounded-[2rem] bg-white/8 px-4 py-3">
+                    <p className="font-semibold text-white">Payment</p>
+                    <p className="mt-1">Cash, UPI, or card</p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => navigate('/cart')}
+                  className="flex w-full items-center justify-center gap-3 rounded-full bg-[#f6b85d] px-5 py-4 text-sm font-black uppercase tracking-[0.24em] text-primary transition-transform hover:scale-[1.01]"
+                >
+                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    shopping_bag
+                  </span>
+                  Add to cart
+                </button>
+
+                <p className="text-center text-xs leading-5 text-white/70">
+                  Fresh cake preparation starts right after confirmation so the texture stays at its best.
+                </p>
+              </div>
             </div>
           </motion.aside>
         </div>
       </main>
 
-      {/* Footer Buffer */}
-      <div className="h-40" />
-      
       <BottomNav />
     </div>
   );
 }
-

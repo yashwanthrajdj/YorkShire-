@@ -82,6 +82,8 @@ body {
     min-height: 100dvh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
 }
 
 /* Marquee animation for category scrolling */

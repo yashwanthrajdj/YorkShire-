@@ -9,6 +9,7 @@ import OrdersScreen from './pages/OrdersScreen';
 import ProfileScreen from './pages/ProfileScreen';
 import AdminDashboard from './pages/AdminDashboard';
 import PageWrapper from './components/PageWrapper';
+import { ProductProvider } from './context/ProductContext';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -31,9 +32,11 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AnimatedRoutes />
-    </BrowserRouter>
+    <ProductProvider>
+      <BrowserRouter>
+        <AnimatedRoutes />
+      </BrowserRouter>
+    </ProductProvider>
   );
 }
 

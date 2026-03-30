@@ -1,4 +1,3 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
@@ -9,97 +8,69 @@ interface TopNavProps {
   showNotification?: boolean;
 }
 
-export default function TopNav({ title, showBack = false, showShop = true, showNotification = true }: TopNavProps) {
+export default function TopNav({
+  title,
+  showBack = false,
+  showShop = true,
+  showNotification = true
+}: TopNavProps) {
   const navigate = useNavigate();
-  const [showTopNav, setShowTopNav] = useState(true);
-  const lastScrollY = useRef(0);
-
-  const handleScroll = useCallback(() => {
-    const currentY = window.scrollY;
-    if (currentY > lastScrollY.current && currentY > 80) {
-      setShowTopNav(false);
-    } else {
-      setShowTopNav(true);
-    }
-    lastScrollY.current = currentY;
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [handleScroll]);
 
   return (
     <motion.header
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: showTopNav ? 0 : -120, opacity: showTopNav ? 1 : 0 }}
-      transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-      className="fixed top-0 left-0 right-0 z-50 pointer-events-none pt-4 px-4 md:px-8"
+      initial={{ y: -32, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 pointer-events-none md:px-8"
     >
-      <div className="flex justify-between items-center w-full max-w-7xl mx-auto gap-4">
-        
-        {/* ── Left Side: Brand/Title Pill ── */}
-        <div className="flex items-center">
-          <motion.div
-            whileHover={{ y: -2, scale: 1.02 }}
-            className="pointer-events-auto flex items-center gap-2 md:gap-3 px-4 py-2.5 md:px-6 md:py-3
-              bg-white/80 dark:bg-stone-900/80 backdrop-blur-2xl 
-              rounded-full shadow-[0_8px_32px_rgba(61,43,31,0.12)] 
-              border border-white/40
-              cursor-pointer transition-shadow hover:shadow-[0_12px_40px_rgba(61,43,31,0.18)]"
-          >
-            {showBack ? (
-              <motion.button
-                whileTap={{ scale: 0.9 }}
-                onClick={() => navigate(-1)}
-                className="w-8 h-8 flex items-center justify-center text-primary -ml-1"
-              >
-                <span className="material-symbols-outlined text-xl font-bold">arrow_back</span>
-              </motion.button>
-            ) : (
-              <div className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-caramel-crust flex items-center justify-center p-1.5 shadow-sm -ml-1">
-                <span className="material-symbols-outlined text-white text-lg md:text-xl">bakery_dining</span>
-              </div>
-            )}
-            <h1 className="font-headline font-black text-base md:text-lg lg:text-xl text-primary tracking-tight">
-              {title}
-            </h1>
-          </motion.div>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <div className="pointer-events-auto flex min-w-0 items-center gap-3 rounded-full border border-white/35 bg-white/12 px-3 py-2.5 text-primary shadow-[0_10px_40px_rgba(61,43,31,0.12)] backdrop-blur-2xl">
+          {showBack ? (
+            <button
+              onClick={() => navigate(-1)}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-primary shadow-sm transition-colors hover:bg-white"
+              aria-label="Go back"
+            >
+              <span className="material-symbols-outlined text-xl">arrow_back</span>
+            </button>
+          ) : (
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-caramel-crust text-white shadow-sm">
+              <span className="material-symbols-outlined text-xl">bakery_dining</span>
+            </div>
+          )}
+
+          <div className="min-w-0">
+            <h1 className="truncate font-headline text-base font-black tracking-tight md:text-lg">{title}</h1>
+          </div>
         </div>
 
-        {/* ── Right Side: Dynamic Navbar (Splitted for Icons) ── */}
         <div className="flex items-center gap-3">
           {showNotification && (
-            <motion.button
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="pointer-events-auto relative w-11 h-11 md:w-12 md:h-12 flex items-center justify-center
-                bg-white/80 dark:bg-stone-900/80 backdrop-blur-2xl
-                rounded-full border border-white/40 shadow-[0_8px_32px_rgba(61,43,31,0.12)]
-                text-primary transition-all"
+            <button
+              className="pointer-events-auto relative flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-white/12 text-primary shadow-[0_10px_40px_rgba(61,43,31,0.12)] backdrop-blur-2xl transition-transform hover:scale-105"
+              aria-label="Notifications"
             >
-              <span className="material-symbols-outlined text-xl md:text-2xl">notifications</span>
-              <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white/60 animate-pulse" />
-            </motion.button>
+              <span className="material-symbols-outlined text-xl">notifications</span>
+              <span className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full border-2 border-white/60 bg-red-500" />
+            </button>
           )}
 
           {showShop && (
-            <motion.button
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
+            <button
               onClick={() => navigate('/cart')}
-              className="pointer-events-auto flex items-center gap-2 md:gap-3 px-5 py-2.5 md:px-7 md:py-3.5
-                bg-primary text-white backdrop-blur-xl 
-                rounded-full shadow-[0_8px_32px_rgba(38,23,12,0.3)]
-                transition-all text-[11px] md:text-xs font-black uppercase tracking-widest"
+              className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/20 bg-primary/90 px-4 py-3 text-[10px] font-black uppercase tracking-[0.22em] text-white shadow-[0_12px_36px_rgba(38,23,12,0.28)] backdrop-blur-2xl transition-transform hover:scale-[1.02] md:px-5"
             >
-              <span className="material-symbols-outlined text-lg md:text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>shopping_bag</span>
-              <span className="hidden sm:inline">Checkout</span>
-            </motion.button>
+              <span
+                className="material-symbols-outlined text-lg"
+                style={{ fontVariationSettings: "'FILL' 1" }}
+              >
+                shopping_bag
+              </span>
+              <span className="hidden sm:inline">Cart</span>
+            </button>
           )}
         </div>
       </div>
     </motion.header>
-
   );
 }

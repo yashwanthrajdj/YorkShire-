@@ -8,6 +8,27 @@ export default function SplashScreen() {
     <main className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-caramel-crust px-4 sm:px-6 md:px-8 py-8 md:py-16 selection:bg-white selection:text-caramel-crust">
       
       {/* Decorative Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-30 select-none">
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={`passing-line-${i}`}
+            initial={{ y: -200, x: `${(i * 25) - 30}vw`, opacity: 0 }}
+            animate={{ 
+              y: '120vh',
+              x: `${(i * 25) + 30}vw`,
+              opacity: [0, 1, 1, 0] 
+            }}
+            transition={{ 
+              duration: 5 + (i % 3) * 2, 
+              repeat: Infinity, 
+              ease: "linear",
+              delay: i * 1.5 
+            }}
+            className="absolute top-0 w-[1px] h-32 md:h-64 bg-gradient-to-b from-transparent via-white to-transparent transform -rotate-[35deg] blur-[1px]"
+          />
+        ))}
+      </div>
+
       <motion.div 
         animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
